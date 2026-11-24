@@ -1,0 +1,65 @@
+body { font-family: system-ui, Arial, sans-serif; margin: 0; }
+/* Theme colors updated to remove green and use a calm blue gradient */
+.app-header { padding: 16px 20px; background: linear-gradient(90deg,#3b82f6,#6366f1); color: #fff; display: flex; align-items: center; justify-content: space-between; }
+.app-title { margin: 0; font-size: 20px; font-weight:700 }
+.header-actions { display:flex; align-items:center; gap:12px }
+.welcomeUser { font-weight: 600; font-size: 14px; background: rgba(255,255,255,0.12); padding: 6px 10px; border-radius: 999px; }
+.tabs { display: flex; gap: 8px; padding: 8px 16px; border-bottom: 1px solid #eee; justify-content: center; }
+.tabs.vertical { display:flex; flex-direction: column; width:220px; padding:12px; gap:10px; background: rgba(255,255,255,0.02); border-right:1px solid rgba(0,0,0,0.04); }
+.tabs.vertical button { text-align:left; padding:12px 14px; border-radius:10px; background:transparent; border: none; color: #0f172a; box-shadow:none }
+.tabs.vertical button.active { background: linear-gradient(90deg,#eef2ff,#e0e7ff); color:#0b3aa6; font-weight:600 }
+main { padding: 24px; display:flex; justify-content:center; }
+.tab { display: none; }
+.tab.active { display: block; }
+.stack { position: relative; width: 100%; max-width: 720px; }
+#camera { width: 100%; height: auto; background: #000; display: block; }
+#overlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.controls { margin-top: 8px; display: flex; align-items: center; gap: 12px; }
+.note { color: #666; margin-top: 8px; }
+
+/* Login form */
+.login-form { width: 360px; display: grid; gap: 8px; background: #fff; padding: 16px; border-radius: 12px; box-shadow: 0 8px 30px rgba(11,22,40,0.08); }
+.login-form label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color:#223; }
+.login-form input { padding: 10px 12px; border-radius: 8px; border: 1px solid #e6eef5; background: #fbfdff; }
+.login-actions { display: flex; gap: 8px; justify-content: center; }
+.login-actions button { padding: 10px 12px; border-radius: 8px; border: none; cursor: pointer; background: linear-gradient(180deg,#3b82f6,#6366f1); color: #fff; box-shadow: 0 6px 18px rgba(59,130,246,0.12); }
+
+/* center the login box when the login tab is active */
+#tab-login { display:flex; align-items:center; justify-content:center; min-height: 56vh; }
+
+/* app shell layout */
+.app-shell { display:flex; min-height: calc(100vh - 72px); }
+.content { flex:1; padding: 28px; }
+
+/* trial card */
+.trial-card { max-width:640px; background:#fff; padding:20px; border-radius:12px; box-shadow: 0 10px 30px rgba(2,6,23,0.06); }
+.trial-card h2 { margin-top:0; }
+.cta { background: linear-gradient(90deg,#06b6d4,#3b82f6); color:#fff; border:none; padding:12px 18px; border-radius:10px; cursor:pointer }
+.muted { color:#6b7280; font-size:13px }
+
+/* Intro overlay */
+.bg-slideshow { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.slideshow-img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; opacity:0; transition: opacity 1000ms ease, transform 12000ms ease; transform-origin: center center; filter: saturate(1.02) contrast(1.02) brightness(1.02); }
+.slideshow-img.active { opacity:0.22; transform: scale(1.04); }
+.slideshow-img.zoom-in { transform: scale(1.06); }
+.slideshow-img.zoom-out { transform: scale(1.00); }
+.bg-slideshow::after { content: ''; position:absolute; inset:0; background: rgba(255,255,255,0.06); pointer-events:none; }
+.intro .intro-logo { position: relative; z-index: 2010; font-size: 34px; font-weight: 700; letter-spacing: 0.6px; padding: 18px 28px; background: rgba(3,7,18,0.45); border-radius: 14px; backdrop-filter: blur(4px); }
+.intro.hidden { display: none; }
+
+/* Skip button for intro */
+/* skip button removed - intro runs automatically */
+
+/* small responsive tweaks */
+@media (max-width:600px) {
+	.login-form { width: 92%; }
+	.app-header h1 { font-size: 18px }
+}
+
+/* Flags */
+.track-flag, .guide-flag { width:48px; height:48px; border-radius:6px; display:inline-block; margin-left:12px; vertical-align:middle; opacity:0; transform-origin:center bottom; }
+.track-flag.flag--show, .guide-flag.flag--show { opacity:1; }
+.track-flag { background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"><path fill="%2300c853" d="M4 2v20h2V2H4zm3 2c1.5 0 2.8.6 4 .9 1.3.3 2.6.5 3.8-.1 1-.5 2.1-.7 3.2-.5v9c-1.1-.2-2.2 0-3.2.5-1.2.6-2.5.4-3.8.1-1.2-.3-2.5-.9-4-.9V4z"/></svg>'); background-size:contain; background-repeat:no-repeat; }
+.guide-flag { background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"><path fill="%2300c853" d="M12 2l3 6 6 .5-4.5 3.9L18 22l-6-3.2L6 22l1.5-9.6L3 9.5 9 9z"/></svg>'); background-size:contain; background-repeat:no-repeat; }
+.flag--wave { animation: wave 1200ms ease-in-out infinite; transform-origin:center bottom; }
+@keyframes wave { 0% { transform: rotate(0deg); } 25% { transform: rotate(-12deg); } 50% { transform: rotate(0deg); } 75% { transform: rotate(8deg); } 100% { transform: rotate(0deg); } }

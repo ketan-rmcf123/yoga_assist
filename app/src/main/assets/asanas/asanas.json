@@ -1,0 +1,13 @@
+[
+	{
+		"id": "tadasana",
+		"name": "Tadasana",
+		"description": "Mountain pose alignment and grounding.",
+		"prompt": "Assess alignment from feet to crown; focus on symmetry and posture.",
+		"sampleVideoAsset": "samples/tadasana.mp4",
+		"referenceKeypoints": {
+			"left_shoulder": [0.45, 0.30],
+			"right_shoulder": [0.55, 0.30]
+		}
+	}
+]

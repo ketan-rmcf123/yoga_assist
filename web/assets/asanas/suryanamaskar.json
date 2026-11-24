@@ -1,0 +1,14 @@
+[
+	{"order": 1, "id": "pranamasana", "name": "Pranamasana (Prayer Pose)", "note": "Feet together, palms at chest"},
+	{"order": 2, "id": "hastauttanasana", "name": "Hastauttanasana (Raised Arms)", "note": "Arms overhead, gentle backbend"},
+	{"order": 3, "id": "hasta_padasana", "name": "Hasta Padasana (Hand to Foot)", "note": "Forward fold, spine long"},
+	{"order": 4, "id": "ashwa_sanchalanasana", "name": "Ashwa Sanchalanasana (Equestrian)", "note": "Right leg back, knee down"},
+	{"order": 5, "id": "dandasana", "name": "Dandasana (Plank)", "note": "Body in one line"},
+	{"order": 6, "id": "ashtanga_namaskara", "name": "Ashtanga Namaskara (Eight Limbs)", "note": "Knees, chest, chin down"},
+	{"order": 7, "id": "bhujangasana", "name": "Bhujangasana (Cobra)", "note": "Chest lifted, shoulders back"},
+	{"order": 8, "id": "adho_mukha_svanasana", "name": "Adho Mukha Svanasana (Down Dog)", "note": "Hips up, heels toward mat"},
+	{"order": 9, "id": "ashwa_sanchalanasana_l", "name": "Ashwa Sanchalanasana (Left)", "note": "Left leg forward"},
+	{"order": 10, "id": "hasta_padasana_r", "name": "Hasta Padasana", "note": "Forward fold return"},
+	{"order": 11, "id": "hastauttanasana_r", "name": "Hastauttanasana", "note": "Rise with arms up"},
+	{"order": 12, "id": "pranamasana_r", "name": "Pranamasana", "note": "Hands to chest"}
+]

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Yoga Assist Web</title>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<!-- Background slideshow that runs across all screens. Images are decorative (aria-hidden). -->
+	<div id="bgSlideshow" class="bg-slideshow" aria-hidden="true">
+		<img id="bgA" class="slideshow-img" alt="" />
+		<img id="bgB" class="slideshow-img" alt="" />
+	</div>
+
+	<header class="app-header">
+		<h1 class="app-title">Yoga Assist</h1>
+		<div class="header-actions">
+			<span id="welcomeUser" class="welcomeUser"></span>
+		</div>
+	</header>
+	<div class="app-shell">
+		<nav class="tabs vertical">
+			<button data-tab="login" class="active">Account</button>
+			<button data-tab="track">Practice</button>
+			<button data-tab="guide">Browse Videos</button>
+			<button data-tab="trial">7-day Free Trial</button>
+		</nav>
+		<main class="content">
+			<section id="tab-login" class="tab active">
+			<div class="login-form">
+				<label>Username <input id="inputUsername" type="text" /></label>
+				<label>Password <input id="inputPassword" type="password" /></label>
+				<div class="login-actions">
+					<button id="btnSignup">Sign up</button>
+					<button id="btnSignin">Sign in</button>
+					<button id="btnSignout">Sign out</button>
+				</div>
+				<p id="loginStatus">Not signed in</p>
+			</div>
+		</section>
+		<section id="tab-track" class="tab">
+			<div class="stack">
+				<video id="camera" autoplay playsinline></video>
+				<canvas id="overlay"></canvas>
+			</div>
+			<div class="controls">
+				<button id="btnTogglePose">Start Pose</button>
+				<span id="poseStatus">idle</span>
+				<div id="trackFlag" class="track-flag" aria-hidden="true"></div>
+			</div>
+			<p class="note">Allow camera. Click Start Pose to run keypoint detection.</p>
+		</section>
+		<section id="tab-guide" class="tab">
+			<select id="asanaSelect"></select>
+			<div id="guideFlag" class="guide-flag" aria-hidden="true"></div>
+			<pre id="guidance">Select an asana to get guidance.</pre>
+		</section>
+		<section id="tab-trial" class="tab">
+			<div class="trial-card">
+				<h2>Start your 7-day free trial</h2>
+				<p>Experience guided practice, personalized feedback, and a library of routines free for 7 days.</p>
+				<label>Email <input id="trialEmail" type="email" placeholder="you@example.com" /></label>
+				<button id="btnStartTrial" class="cta">Start Free Trial</button>
+				<p id="trialStatus" class="muted"></p>
+			</div>
+		</section>
+		</main>
+	</div>
+	</main>
+	<script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+	<script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils"></script>
+	<script type="module" src="main.js"></script>
+</body>
+</html>
